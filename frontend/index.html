@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Parking Management System</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 140px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .qr-code {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #f1f1f1;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #ddd;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .booking-card {
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .booking-card.expired {
+            border-left-color: var(--accent);
+        }
+
+        .booking-card.active {
+            border-left-color: var(--success);
+        }
+
+        .time-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 4px;
+            color: white;
+            z-index: 1000;
+            animation: slideIn 0.3s;
+        }
+
+        .notification.success {
+            background-color: var(--success);
+        }
+
+        .notification.error {
+            background-color: var(--accent);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom-color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">University Parking System</div>
+                <nav>
+                    <ul>
+                        <li><a onclick="showPage('home')">Home</a></li>
+                        <li><a onclick="showPage('dashboard')" id="dashboard-link" class="hidden">Dashboard</a></li>
+                        <li><a onclick="showPage('book-slot')" id="book-slot-link" class="hidden">Book Slot</a></li>
+                        <li><a onclick="showPage('booking-history')" id="history-link" class="hidden">History</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button id="login-btn" class="btn btn-outline" onclick="showPage('login')">Login</button>
+                    <button id="register-btn" class="btn btn-primary" onclick="showPage('register')">Register</button>
+                    <button id="logout-btn" class="btn btn-outline hidden" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="card">
+                <h1>Welcome to University Parking Management System</h1>
+                <p>Easily manage your parking needs with our automated system. Book slots, make payments, and access
+                    parking with QR codes.</p>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="available-bike-slots">45</div>
+                        <div class="stat-label">Available Bike Slots</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="available-car-slots">22</div>
+                        <div class="stat-label">Available Car Slots</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="active-bookings">127</div>
+                        <div class="stat-label">Active Bookings Today</div>
+                    </div>
+                </div>
+
+                <div class="auth-buttons">
+                    <button class="btn btn-primary" onclick="showPage('register')">Get Started</button>
+                    <button class="btn btn-outline" onclick="showPage('login')">Already Registered?</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login" class="page">
+            <div class="card">
+                <h2>Login to Your Account</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p>Don't have an account? <a onclick="showPage('register')"
+                        style="color: var(--secondary); cursor: pointer;">Register here</a></p>
+            </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="register" class="page">
+            <div class="card">
+                <h2>Create New Account</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name </label>
+                        <input type="text" id="reg-name" required pattern="[A-Za-z\s]+"
+                            title="Only alphabets and spaces allowed">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-mobile">Mobile Number</label>
+                        <input type="tel" id="reg-mobile" required pattern="[0-9]{10}"
+                            title="Exactly 10 digits required">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-address">Address</label>
+                        <input type="text" id="reg-address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-department">Department</label>
+                        <select id="reg-department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Management">Management</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-university-id">University ID</label>
+                        <input type="text" id="reg-university-id" required pattern="[A-Za-z0-9]+"
+                            title="Only letters and numbers allowed">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" required
+                            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*(),.?&quot;:{}|&lt;&gt;])(?=.{8,})"
+                            title="At least 8 characters with 1 uppercase, 1 lowercase, and 1 special character">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+                <p>Already have an account? <a onclick="showPage('login')"
+                        style="color: var(--secondary); cursor: pointer;">Login here</a></p>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page">
+            <div class="card">
+                <h2>Dashboard</h2>
+                <p>Welcome back, <span id="user-name">User</span>!</p>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="user-active-bookings">0</div>
+                        <div class="stat-label">Active Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">₹<span id="user-total-spent">0</span></div>
+                        <div class="stat-label">Total Spent</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="user-pending-fine">0</div>
+                        <div class="stat-label">Pending Fine</div>
+                    </div>
+                </div>
+
+                <div class="auth-buttons">
+                    <button class="btn btn-primary" onclick="showPage('book-slot')">Book New Slot</button>
+                    <button class="btn btn-outline" onclick="showPage('booking-history')">View History</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Current Bookings</h3>
+                <div id="current-bookings">
+                    <p>No active bookings</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Book Slot Page -->
+        <div id="book-slot" class="page">
+            <div class="card">
+                <h2>Book Parking Slot</h2>
+
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('new-booking')">New Booking</div>
+                    <div class="tab" onclick="switchTab('extend-booking')">Extend Booking</div>
+                </div>
+
+                <div id="new-booking" class="tab-content active">
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="vehicle-type">Vehicle Type</label>
+                            <select id="vehicle-type" required>
+                                <option value="">Select Vehicle Type</option>
+                                <option value="bike">Bike (₹20/hour)</option>
+                                <option value="car">Car (₹30/hour)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicle-number">Vehicle Number</label>
+                            <input type="text" id="vehicle-number" required
+                                placeholder="For Bike: MH 03 AA 4567 | For Car: GJ 03 AY 1097" maxlength="14">
+                        </div>
+                        <div class="form-group">
+                            <label for="entry-time">Entry Time</label>
+                            <input type="datetime-local" id="entry-time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="exit-time">Exit Time</label>
+                            <input type="datetime-local" id="exit-time" required>
+                        </div>
+                        <div class="form-group">
+                            <p id="slot-availability">Select times to check availability</p>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Check Availability & Proceed to Payment</button>
+                    </form>
+                </div>
+
+                <div id="extend-booking" class="tab-content">
+                    <div id="extend-booking-content">
+                        <p>No active bookings to extend</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Page -->
+        <div id="payment" class="page">
+            <div class="card">
+                <h2>Payment</h2>
+                <div id="payment-details">
+                    <p>Booking details will appear here</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method" onchange="togglePaymentFields()">
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="upi">UPI</option>
+                        <option value="netbanking">Net Banking</option>
+                    </select>
+                </div>
+
+                <div id="card-details">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-name">Name on Card</label>
+                        <input type="text" id="card-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-expiry">Expiry Date</label>
+                        <input type="text" id="card-expiry" placeholder="MM/YY">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-cvv">CVV</label>
+                        <input type="text" id="card-cvv" placeholder="123">
+                    </div>
+                </div>
+
+                <div id="upi-details" style="display: none;">
+                    <div class="form-group">
+                        <label for="upi-id">UPI ID</label>
+                        <input type="text" id="upi-id" placeholder="yourname@upi">
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="processPayment()">Pay Now</button>
+            </div>
+        </div>
+
+        <!-- QR Code Page -->
+        <div id="qr-code" class="page">
+            <div class="card">
+                <h2>Your Parking QR Code</h2>
+                <div class="qr-code">
+                    <div class="qr-placeholder">
+                        <p>QR Code</p>
+                    </div>
+                    <p>Scan this code at the parking entry and exit gates</p>
+                    <p id="qr-booking-details">Booking details</p>
+                </div>
+                <button class="btn btn-primary" onclick="showPage('dashboard')">Back to Dashboard</button>
+            </div>
+        </div>
+
+        <!-- Booking History Page -->
+        <div id="booking-history" class="page">
+            <div class="card">
+                <h2>Booking History</h2>
+                <div id="history-list">
+                    <p>No booking history available</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>University Parking Management System &copy; 2023</p>
+        </div>
+    </footer>
+
+    <script>
+        // API Configuration
+        const API_BASE = 'http://localhost:5000/api';
+
+        // Sample data for offline fallback
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let pendingBooking = JSON.parse(localStorage.getItem('pendingBooking')) || null;
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function () {
+            updateAuthUI();
+            updateDashboardStats();
+            loadDashboardData();
+            updateBookingHistory();
+            updateExtendBooking();
+
+            // Set minimum datetime to current time
+            const now = new Date();
+            const localDateTime = now.toISOString().slice(0, 16);
+            document.getElementById('entry-time').min = localDateTime;
+            document.getElementById('exit-time').min = localDateTime;
+
+            // Form submissions
+            document.getElementById('login-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                login();
+            });
+
+            document.getElementById('register-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                register();
+            });
+
+            document.getElementById('booking-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                checkAvailability();
+            });
+
+            // Real-time availability check
+            document.getElementById('entry-time').addEventListener('change', updateAvailability);
+            document.getElementById('exit-time').addEventListener('change', updateAvailability);
+            document.getElementById('vehicle-type').addEventListener('change', updateAvailability);
+        });
+
+        // API Functions
+        async function apiCall(endpoint, options = {}) {
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    // Return error data instead of throwing for validation errors
+                    return data;
+                }
+
+                return data;
+            } catch (error) {
+                console.error('API call failed:', error);
+                // Don't show notification for every failed call
+                throw error;
+            }
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            // Update specific page data when shown
+            if (pageId === 'dashboard') {
+                loadDashboardData();
+            } else if (pageId === 'booking-history') {
+                updateBookingHistory();
+            } else if (pageId === 'book-slot') {
+                updateExtendBooking();
+            } else if (pageId === 'home') {
+                updateDashboardStats();
+            }
+        }
+
+        // Tab switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Authentication functions
+        async function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            if (!email || !password) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const result = await apiCall('/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (result.success) {
+                    currentUser = result.user;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    updateAuthUI();
+                    showPage('dashboard');
+                    showNotification('Login successful!', 'success');
+                } else {
+                    showNotification(result.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        async function register() {
+            const name = document.getElementById('reg-name').value;
+            const mobile = document.getElementById('reg-mobile').value;
+            const address = document.getElementById('reg-address').value;
+            const department = document.getElementById('reg-department').value;
+            const universityId = document.getElementById('reg-university-id').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+
+            // Basic validation
+            if (!name || !mobile || !address || !department || !universityId || !email || !password) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+
+            // Client-side password validation
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>])(?=.{8,})/;
+            if (!passwordRegex.test(password)) {
+                showNotification('Password must be at least 8 characters with 1 uppercase, 1 lowercase, and 1 special character', 'error');
+                return;
+            }
+
+            try {
+                const result = await apiCall('/register', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        name, mobile, address, department, universityId, email, password
+                    })
+                });
+
+                if (result.success) {
+                    showNotification('Registration successful! Please login with your email and password.', 'success');
+                    // Clear form
+                    document.getElementById('register-form').reset();
+                    showPage('login');
+                } else {
+                    // Show detailed validation errors if available
+                    if (result.errors && result.errors.length > 0) {
+                        showNotification(result.errors.join(', '), 'error');
+                    } else {
+                        showNotification(result.message || 'Registration failed', 'error');
+                    }
+                }
+            } catch (error) {
+                // Only fallback to local storage if there's a network error, not validation errors
+                console.error('Registration error:', error);
+                showNotification('Network error. Please check your connection and try again.', 'error');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateAuthUI();
+            showPage('home');
+            showNotification('Logged out successfully', 'success');
+        }
+
+        function updateAuthUI() {
+            if (currentUser) {
+                document.getElementById('login-btn').classList.add('hidden');
+                document.getElementById('register-btn').classList.add('hidden');
+                document.getElementById('logout-btn').classList.remove('hidden');
+                document.getElementById('dashboard-link').classList.remove('hidden');
+                document.getElementById('book-slot-link').classList.remove('hidden');
+                document.getElementById('history-link').classList.remove('hidden');
+                document.getElementById('user-name').textContent = currentUser.name;
+            } else {
+                document.getElementById('login-btn').classList.remove('hidden');
+                document.getElementById('register-btn').classList.remove('hidden');
+                document.getElementById('logout-btn').classList.add('hidden');
+                document.getElementById('dashboard-link').classList.add('hidden');
+                document.getElementById('book-slot-link').classList.add('hidden');
+                document.getElementById('history-link').classList.add('hidden');
+            }
+        }
+
+        // Dashboard functions
+        async function updateDashboardStats() {
+            try {
+                const result = await apiCall('/dashboard-stats');
+                document.getElementById('available-bike-slots').textContent = result.bike_slots;
+                document.getElementById('available-car-slots').textContent = result.car_slots;
+                document.getElementById('active-bookings').textContent = result.active_bookings;
+            } catch (error) {
+                // Use default values if API fails
+                document.getElementById('available-bike-slots').textContent = '45';
+                document.getElementById('available-car-slots').textContent = '22';
+                document.getElementById('active-bookings').textContent = '127';
+            }
+        }
+
+        async function loadDashboardData() {
+            if (!currentUser) return;
+
+            try {
+                const userBookings = await apiCall(`/user-bookings/${currentUser.userid}`);
+                updateDashboardUI(userBookings);
+            } catch (error) {
+                // Fallback to local storage
+                const userBookings = bookings.filter(b => b.userId === currentUser.userid);
+                updateDashboardUI(userBookings);
+            }
+        }
+
+        function updateDashboardUI(userBookings) {
+            const activeBookings = userBookings.filter(b =>
+                new Date(b.exit_time) > new Date() && b.status === 'confirmed'
+            );
+
+            const totalSpent = userBookings
+                .filter(b => b.payment_status === 'paid')
+                .reduce((sum, b) => sum + b.cost, 0);
+
+            const pendingFine = userBookings
+                .filter(b => b.status === 'overstayed')
+                .reduce((sum, b) => sum + (b.cost * 2), 0);
+
+            document.getElementById('user-active-bookings').textContent = activeBookings.length;
+            document.getElementById('user-total-spent').textContent = totalSpent;
+            document.getElementById('user-pending-fine').textContent = pendingFine > 0 ? '₹' + pendingFine : 'None';
+
+            // Display current bookings
+            const currentBookingsContainer = document.getElementById('current-bookings');
+            if (activeBookings.length > 0) {
+                currentBookingsContainer.innerHTML = activeBookings.map(booking => `
+                    <div class="booking-card active">
+                        <p><strong>Booking ID:</strong> ${booking.booking_id}</p>
+                        <p><strong>Vehicle:</strong> ${booking.vehicle_type === 'bike' ? 'Bike' : 'Car'} (${booking.vehicle_number})</p>
+                        <p><strong>Entry:</strong> ${new Date(booking.entry_time).toLocaleString()}</p>
+                        <p><strong>Exit:</strong> ${new Date(booking.exit_time).toLocaleString()}</p>
+                        <p><strong>Cost:</strong> ₹${booking.cost}</p>
+                        <p><strong>Status:</strong> ${booking.status}</p>
+                    </div>
+                `).join('');
+            } else {
+                currentBookingsContainer.innerHTML = '<p>No active bookings</p>';
+            }
+        }
+
+        // Client-side vehicle number validation
+        function validateVehicleNumber(vehicleNumber, vehicleType) {
+            if (vehicleType === 'bike') {
+                // Bike pattern: MH 03 AA 4567 or MH03AA4567
+                const pattern = /^[A-Z]{2}\s?[0-9]{1,2}\s?[A-Z]{1,3}\s?[0-9]{4}$/;
+                return pattern.test(vehicleNumber);
+            } else if (vehicleType === 'car') {
+                // Car pattern: GJ 03 AY 1097 or GJ03AY1097
+                const pattern = /^[A-Z]{2}\s?[0-9]{1,2}\s?[A-Z]{1,2}\s?[0-9]{4}$/;
+                return pattern.test(vehicleNumber);
+            }
+            return false;
+        }
+
+        // Booking functions
+        async function checkAvailability() {
+            if (!currentUser) {
+                showNotification('Please login to book a slot', 'error');
+                showPage('login');
+                return;
+            }
+
+            const vehicleType = document.getElementById('vehicle-type').value;
+            const vehicleNumber = document.getElementById('vehicle-number').value;
+            const entryTime = document.getElementById('entry-time').value;
+            const exitTime = document.getElementById('exit-time').value;
+
+            if (!vehicleType || !vehicleNumber || !entryTime || !exitTime) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+
+            // Validate vehicle number format
+            if (!validateVehicleNumber(vehicleNumber.toUpperCase(), vehicleType)) {
+                const formatMsg = vehicleType === 'bike'
+                    ? 'Invalid bike number format. Expected: MH 03 AA 4567 or MH03AA4567'
+                    : 'Invalid car number format. Expected: GJ 03 AY 1097 or GJ03AY1097';
+                showNotification(formatMsg, 'error');
+                return;
+            }
+
+            const entryDateTime = new Date(entryTime);
+            const exitDateTime = new Date(exitTime);
+
+            if (exitDateTime <= entryDateTime) {
+                showNotification('Exit time must be after entry time', 'error');
+                return;
+            }
+
+            // Calculate duration in hours
+            const durationMs = exitDateTime - entryDateTime;
+            const durationHours = Math.ceil(durationMs / (1000 * 60 * 60));
+
+            if (durationHours < 1) {
+                showNotification('Minimum booking duration is 1 hour', 'error');
+                return;
+            }
+
+            // Calculate cost
+            const rate = vehicleType === 'bike' ? 20 : 30;
+            const cost = durationHours * rate;
+
+            // Store booking details for payment
+            pendingBooking = {
+                vehicle_type: vehicleType,
+                vehicle_number: vehicleNumber,
+                entry_time: entryDateTime.toISOString(),
+                exit_time: exitDateTime.toISOString(),
+                duration_hours: durationHours,
+                cost: cost,
+                user_id: currentUser.userid
+            };
+
+            localStorage.setItem('pendingBooking', JSON.stringify(pendingBooking));
+
+            // Show payment page with details
+            document.getElementById('payment-details').innerHTML = `
+                <div class="booking-card">
+                    <p><strong>Vehicle Type:</strong> ${vehicleType === 'bike' ? 'Bike' : 'Car'}</p>
+                    <p><strong>Vehicle Number:</strong> ${vehicleNumber}</p>
+                    <p><strong>Entry Time:</strong> ${entryDateTime.toLocaleString()}</p>
+                    <p><strong>Exit Time:</strong> ${exitDateTime.toLocaleString()}</p>
+                    <p><strong>Duration:</strong> ${durationHours} hours</p>
+                    <p><strong>Hourly Rate:</strong> ₹${rate}/hour</p>
+                    <p><strong>Total Cost:</strong> ₹${cost}</p>
+                </div>
+            `;
+
+            showPage('payment');
+        }
+
+        async function updateAvailability() {
+            const vehicleType = document.getElementById('vehicle-type').value;
+            const entryTime = document.getElementById('entry-time').value;
+            const exitTime = document.getElementById('exit-time').value;
+
+            if (vehicleType && entryTime && exitTime) {
+                try {
+                    const result = await apiCall('/check-availability', {
+                        method: 'POST',
+                        body: JSON.stringify({ vehicle_type: vehicleType })
+                    });
+
+                    document.getElementById('slot-availability').innerHTML =
+                        `<strong>Available Slots:</strong> ${result.available_slots}`;
+                } catch (error) {
+                    // Fallback to random availability for demo
+                    const availableSlots = Math.floor(Math.random() * 10) + 1;
+                    document.getElementById('slot-availability').innerHTML =
+                        `<strong>Available Slots:</strong> ${availableSlots} (demo)`;
+                }
+            }
+        }
+
+        // Toggle payment fields based on payment method
+        function togglePaymentFields() {
+            const paymentMethod = document.getElementById('payment-method').value;
+            const cardDetails = document.getElementById('card-details');
+            const upiDetails = document.getElementById('upi-details');
+
+            if (paymentMethod === 'upi') {
+                cardDetails.style.display = 'none';
+                upiDetails.style.display = 'block';
+            } else if (paymentMethod === 'card') {
+                cardDetails.style.display = 'block';
+                upiDetails.style.display = 'none';
+            } else {
+                // Net banking or other methods
+                cardDetails.style.display = 'block';
+                upiDetails.style.display = 'none';
+            }
+        }
+
+        // Client-side card validation
+        function validateCardDetails(cardNumber, cvv, name, expiryDate) {
+            const errors = [];
+
+            // Remove spaces from card number
+            const cleanedCardNumber = cardNumber.replace(/\s/g, '');
+
+            // Validate card number (16 digits, Visa/Mastercard/RuPay)
+            const cardPattern = /^(?:4[0-9]{15}|5[1-5][0-9]{14}|6(?:011|5[0-9]{2})[0-9]{12})$/;
+            if (!cardPattern.test(cleanedCardNumber)) {
+                errors.push('Invalid card number. Use a valid 16-digit Visa, Mastercard, or RuPay card');
+            }
+
+            // Validate CVV (3 digits)
+            const cvvPattern = /^[0-9]{3}$/;
+            if (!cvvPattern.test(cvv)) {
+                errors.push('Invalid CVV. CVV must be exactly 3 digits');
+            }
+
+            // Validate name (alphabets and spaces only)
+            const namePattern = /^[a-zA-Z\s]+$/;
+            if (!namePattern.test(name)) {
+                errors.push('Invalid name. Name can only contain alphabets and spaces');
+            }
+
+            // Validate expiry date (MM/YY format)
+            const expiryPattern = /^(0[1-9]|1[0-2])\/([0-9]{2})$/;
+            const expiryMatch = expiryDate.match(expiryPattern);
+
+            if (!expiryMatch) {
+                errors.push('Invalid expiry date format. Use MM/YY format (e.g., 12/25)');
+            } else {
+                const month = parseInt(expiryMatch[1]);
+                const year = parseInt(expiryMatch[2]);
+                const fullYear = 2000 + year;
+                const currentYear = 2025;
+
+                if (fullYear < currentYear) {
+                    errors.push('Invalid expiry date. Card has expired');
+                }
+            }
+
+            return errors;
+        }
+
+        // Validate UPI ID
+        function validateUPI(upiId) {
+            const upiPattern = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
+            return upiPattern.test(upiId);
+        }
+
+        async function processPayment() {
+            if (!pendingBooking) {
+                showNotification('No booking found. Please try again.', 'error');
+                return;
+            }
+
+            const paymentMethod = document.getElementById('payment-method').value;
+
+            // Validate payment method specific fields
+            if (paymentMethod === 'upi') {
+                const upiId = document.getElementById('upi-id').value;
+                if (!validateUPI(upiId)) {
+                    showNotification('Invalid UPI ID. Format: yourname@upi (e.g., john@paytm)', 'error');
+                    return;
+                }
+            } else if (paymentMethod === 'card') {
+                // Get card details
+                const cardNumber = document.getElementById('card-number').value;
+                const cvv = document.getElementById('card-cvv').value;
+                const cardName = document.getElementById('card-name').value;
+                const expiryDate = document.getElementById('card-expiry').value;
+
+                // Validate card details
+                const validationErrors = validateCardDetails(cardNumber, cvv, cardName, expiryDate);
+                if (validationErrors.length > 0) {
+                    showNotification(validationErrors.join('. '), 'error');
+                    return;
+                }
+            }
+
+            try {
+                const result = await apiCall('/book-slot', {
+                    method: 'POST',
+                    body: JSON.stringify(pendingBooking)
+                });
+
+                if (result.success) {
+                    // Store booking data before clearing pendingBooking
+                    const bookingData = { ...pendingBooking };
+
+                    // Clear pending booking
+                    localStorage.removeItem('pendingBooking');
+                    pendingBooking = null;
+
+                    // Show QR code
+                    document.getElementById('qr-booking-details').innerHTML = `
+                        <strong>Booking ID:</strong> ${result.booking_id}<br>
+                        <strong>Vehicle:</strong> ${bookingData.vehicle_type === 'bike' ? 'Bike' : 'Car'} (${bookingData.vehicle_number})<br>
+                        <strong>Entry:</strong> ${new Date(bookingData.entry_time).toLocaleString()}<br>
+                        <strong>Exit:</strong> ${new Date(bookingData.exit_time).toLocaleString()}<br>
+                        <strong>Total Paid:</strong> ₹${bookingData.cost}
+                    `;
+
+                    showPage('qr-code');
+                    showNotification('Payment successful! Your slot is booked.', 'success');
+
+                    // Clear booking form
+                    document.getElementById('booking-form').reset();
+                } else {
+                    showNotification('Booking failed: ' + result.message, 'error');
+                }
+            } catch (error) {
+                // Fallback to local storage
+                const bookingId = 'BK' + Date.now().toString().slice(-8);
+                const newBooking = {
+                    id: bookingId,
+                    userId: currentUser.userid,
+                    ...pendingBooking,
+                    paymentStatus: 'paid',
+                    status: 'confirmed',
+                    qrCode: 'QR_' + bookingId,
+                    createdAt: new Date().toISOString()
+                };
+
+                bookings.push(newBooking);
+                localStorage.setItem('bookings', JSON.stringify(bookings));
+
+                // Clear pending booking
+                localStorage.removeItem('pendingBooking');
+                pendingBooking = null;
+
+                // Show QR code
+                document.getElementById('qr-booking-details').innerHTML = `
+                    <strong>Booking ID:</strong> ${bookingId}<br>
+                    <strong>Vehicle:</strong> ${newBooking.vehicle_type === 'bike' ? 'Bike' : 'Car'} (${newBooking.vehicle_number})<br>
+                    <strong>Entry:</strong> ${new Date(newBooking.entry_time).toLocaleString()}<br>
+                    <strong>Exit:</strong> ${new Date(newBooking.exit_time).toLocaleString()}
+                `;
+
+                showPage('qr-code');
+                showNotification('Payment successful! (Offline)', 'success');
+
+                // Clear booking form
+                document.getElementById('booking-form').reset();
+            }
+        }
+
+        // History functions
+        async function updateBookingHistory() {
+            if (!currentUser) return;
+
+            try {
+                const userBookings = await apiCall(`/user-bookings/${currentUser.userid}`);
+                displayBookingHistory(userBookings);
+            } catch (error) {
+                // Fallback to local storage
+                const userBookings = bookings.filter(b => b.userId === currentUser.userid);
+                displayBookingHistory(userBookings);
+            }
+        }
+
+        function displayBookingHistory(userBookings) {
+            const historyContainer = document.getElementById('history-list');
+
+            if (userBookings.length > 0) {
+                historyContainer.innerHTML = userBookings.map(booking => `
+                    <div class="booking-card ${new Date(booking.exit_time) < new Date() ? 'expired' : 'active'}">
+                        <p><strong>Booking ID:</strong> ${booking.booking_id}</p>
+                        <p><strong>Vehicle:</strong> ${booking.vehicle_type === 'bike' ? 'Bike' : 'Car'} (${booking.vehicle_number})</p>
+                        <p><strong>Entry:</strong> ${new Date(booking.entry_time).toLocaleString()}</p>
+                        <p><strong>Exit:</strong> ${new Date(booking.exit_time).toLocaleString()}</p>
+                        <p><strong>Duration:</strong> ${booking.duration_hours} hours</p>
+                        <p><strong>Cost:</strong> ₹${booking.cost}</p>
+                        <p><strong>Status:</strong> ${booking.status}</p>
+                        <p><strong>Payment:</strong> ${booking.payment_status}</p>
+                    </div>
+                `).join('');
+            } else {
+                historyContainer.innerHTML = '<p>No booking history available</p>';
+            }
+        }
+
+        // Extend booking functions
+        async function updateExtendBooking() {
+            if (!currentUser) return;
+
+            try {
+                const userBookings = await apiCall(`/user-bookings/${currentUser.userid}`);
+                displayExtendOptions(userBookings);
+            } catch (error) {
+                // Fallback to local storage
+                const userBookings = bookings.filter(b => b.userId === currentUser.userid);
+                displayExtendOptions(userBookings);
+            }
+        }
+
+        function displayExtendOptions(userBookings) {
+            const activeBookings = userBookings.filter(b =>
+                new Date(b.exit_time) > new Date() && b.status === 'confirmed'
+            );
+
+            const extendContainer = document.getElementById('extend-booking-content');
+
+            if (activeBookings.length > 0) {
+                extendContainer.innerHTML = activeBookings.map(booking => `
+                    <div class="booking-card active">
+                        <p><strong>Booking ID:</strong> ${booking.booking_id}</p>
+                        <p><strong>Vehicle:</strong> ${booking.vehicle_type === 'bike' ? 'Bike' : 'Car'} (${booking.vehicle_number})</p>
+                        <p><strong>Current Exit:</strong> ${new Date(booking.exit_time).toLocaleString()}</p>
+                        <div class="form-group">
+                            <label>Extend by (hours):</label>
+                            <input type="number" id="extend-${booking.booking_id}" min="1" max="24" value="1">
+                        </div>
+                        <button class="btn btn-warning" onclick="extendBooking('${booking.booking_id}')">Extend Booking</button>
+                    </div>
+                `).join('');
+            } else {
+                extendContainer.innerHTML = '<p>No active bookings to extend</p>';
+            }
+        }
+
+        function extendBooking(bookingId) {
+            showNotification('Extend booking feature will be implemented in backend', 'warning');
+        }
+
+        // Utility functions
+        function showNotification(message, type) {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notif => notif.remove());
+
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+
+</html>
